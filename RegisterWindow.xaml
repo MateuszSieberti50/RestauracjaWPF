@@ -1,0 +1,28 @@
+<Window x:Class="RestauracjaWPF.RegisterWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Rejestracja" Height="390" Width="430"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+    <Grid Background="#F4F4F4">
+        <Border Width="320" Padding="24" Background="White" CornerRadius="12" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <StackPanel>
+                <TextBlock Text="Rejestracja" FontSize="24" FontWeight="Bold" TextAlignment="Center" Margin="0,0,0,18"/>
+
+                <TextBlock Text="Login" FontWeight="SemiBold"/>
+                <TextBox x:Name="UsernameTextBox" Height="32" Margin="0,5,0,12"/>
+
+                <TextBlock Text="Hasło" FontWeight="SemiBold"/>
+                <PasswordBox x:Name="PasswordBox" Height="32" Margin="0,5,0,12"/>
+
+                <TextBlock Text="Rola" FontWeight="SemiBold"/>
+                <ComboBox x:Name="RoleComboBox" Height="32" Margin="0,5,0,18" SelectedIndex="0">
+                    <ComboBoxItem Content="Kelner"/>
+                    <ComboBoxItem Content="Manager"/>
+                </ComboBox>
+
+                <Button Content="Utwórz konto" Height="36" Click="CreateAccountButton_Click" Background="#1565C0" Foreground="White" FontWeight="Bold"/>
+                <Button Content="Anuluj" Height="32" Margin="0,10,0,0" Click="CancelButton_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

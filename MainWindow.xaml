@@ -1,0 +1,57 @@
+<Window x:Class="RestauracjaWPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Sala restauracyjna - Kelner" Height="620" Width="830"
+        WindowStartupLocation="CenterScreen">
+    <DockPanel Background="#F4F4F4">
+        <Border DockPanel.Dock="Top" Background="#263238" Padding="14">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Left">
+                    <TextBlock Text="System zarządzania restauracją" FontSize="24" FontWeight="Bold" Foreground="White"/>
+                    <TextBlock x:Name="LoggedUserTextBlock" Foreground="#CFD8DC" FontSize="14"/>
+                </StackPanel>
+                <Button Content="Wyloguj" Width="100" Height="32" DockPanel.Dock="Right" Click="LogoutButton_Click"/>
+            </DockPanel>
+        </Border>
+
+        <Grid Margin="18">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="250"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Background="White" CornerRadius="10" Padding="18" Margin="0,0,15,0">
+                <StackPanel>
+                    <TextBlock Text="Stoliki" FontSize="22" FontWeight="Bold" Margin="0,0,0,6"/>
+                    <TextBlock Text="Lewy przycisk na wolnym stoliku - zamówienie. Prawy przycisk na wolnym stoliku - rezerwacja." Foreground="Gray" TextWrapping="Wrap" Margin="0,0,0,15"/>
+                    <UniformGrid x:Name="TablesGrid" Rows="3" Columns="3"/>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="1" Background="White" CornerRadius="10" Padding="16">
+                <StackPanel>
+                    <TextBlock Text="Legenda" FontSize="20" FontWeight="Bold" Margin="0,0,0,15"/>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <Rectangle Width="28" Height="28" Fill="#4CAF50" RadiusX="4" RadiusY="4"/>
+                        <TextBlock Text="Wolny" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <Rectangle Width="28" Height="28" Fill="#FB8C00" RadiusX="4" RadiusY="4"/>
+                        <TextBlock Text="Zarezerwowany" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                        <Rectangle Width="28" Height="28" Fill="#E53935" RadiusX="4" RadiusY="4"/>
+                        <TextBlock Text="Zajęty" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                    </StackPanel>
+
+                    <Separator Margin="0,10"/>
+                    <TextBlock Text="Informacje" FontSize="18" FontWeight="Bold" Margin="0,0,0,8"/>
+                    <TextBlock Text="Kliknięcie zajętego lub zarezerwowanego stolika pokazuje szczegóły oraz pozwala zwolnić stolik." TextWrapping="Wrap" Foreground="Gray"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </DockPanel>
+</Window>

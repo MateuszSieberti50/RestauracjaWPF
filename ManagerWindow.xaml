@@ -1,0 +1,30 @@
+<Window x:Class="RestauracjaWPF.ManagerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Panel Managera" Height="430" Width="680"
+        WindowStartupLocation="CenterScreen">
+    <DockPanel Background="#F4F4F4">
+        <Border DockPanel.Dock="Top" Background="#263238" Padding="14">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Left">
+                    <TextBlock Text="Panel Managera" FontSize="24" FontWeight="Bold" Foreground="White"/>
+                    <TextBlock x:Name="LoggedUserTextBlock" Foreground="#CFD8DC" FontSize="14"/>
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Button Content="Widok kelnera" Width="120" Height="32" Margin="0,0,8,0" Click="WaiterViewButton_Click"/>
+                    <Button Content="Wyloguj" Width="90" Height="32" Click="LogoutButton_Click"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <Grid Margin="30">
+            <Border Background="White" CornerRadius="12" Padding="30" VerticalAlignment="Center">
+                <StackPanel HorizontalAlignment="Center">
+                    <TextBlock Text="Panel Managera" FontSize="30" FontWeight="Bold" TextAlignment="Center" Margin="0,0,0,10"/>
+                    <TextBlock Text="Raporty i zarządzanie menu (w budowie)" FontSize="20" Foreground="Gray" TextAlignment="Center"/>
+                    <TextBlock Text="Ten ekran jest dostępny tylko dla kont z rolą Manager." FontSize="14" Foreground="Gray" TextAlignment="Center" Margin="0,20,0,0"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </DockPanel>
+</Window>

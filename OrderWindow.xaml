@@ -1,0 +1,41 @@
+<Window x:Class="RestauracjaWPF.OrderWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Przyjmowanie zamówienia" Height="520" Width="720"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+    <Grid Background="#F4F4F4" Margin="16">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="White" CornerRadius="10" Padding="16" Margin="0,0,10,0">
+            <StackPanel>
+                <TextBlock x:Name="TitleTextBlock" FontSize="22" FontWeight="Bold" Margin="0,0,0,15"/>
+
+                <TextBlock Text="Kategoria" FontWeight="SemiBold"/>
+                <ComboBox x:Name="CategoryComboBox" Height="34" Margin="0,5,0,12" SelectionChanged="CategoryComboBox_SelectionChanged">
+                    <ComboBoxItem Content="Przystawki" IsSelected="True"/>
+                    <ComboBoxItem Content="Dania główne"/>
+                    <ComboBoxItem Content="Napoje"/>
+                    <ComboBoxItem Content="Desery"/>
+                </ComboBox>
+
+                <TextBlock Text="Pozycja z menu" FontWeight="SemiBold"/>
+                <ListBox x:Name="MenuListBox" Height="260" Margin="0,5,0,12"/>
+
+                <Button Content="Dodaj do zamówienia" Height="36" Click="AddItemButton_Click" Background="#1565C0" Foreground="White" FontWeight="Bold"/>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Column="1" Background="White" CornerRadius="10" Padding="16" Margin="10,0,0,0">
+            <StackPanel>
+                <TextBlock Text="Aktualne zamówienie" FontSize="22" FontWeight="Bold" Margin="0,0,0,15"/>
+                <ListBox x:Name="OrderListBox" Height="310" Margin="0,0,0,12"/>
+                <Button Content="Usuń zaznaczoną pozycję" Height="32" Click="RemoveItemButton_Click"/>
+                <Button Content="Zatwierdź zamówienie" Height="38" Margin="0,12,0,0" Click="ConfirmButton_Click" Background="#2E7D32" Foreground="White" FontWeight="Bold"/>
+                <Button Content="Anuluj" Height="32" Margin="0,8,0,0" Click="CancelButton_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
